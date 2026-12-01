@@ -1,4 +1,4 @@
-﻿name: Distributed Testing
+name: Distributed Testing
 
 on:
   workflow_dispatch:
@@ -61,7 +61,7 @@ jobs:
 
       - run: npm ci
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: blob-report-*
           path: all-blob-reports

@@ -1,0 +1,53 @@
+﻿name: QA verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        if: hashFiles('package-lock.json') != ''
+      - run: npm install
+        if: hashFiles('package-lock.json') == ''
+      - run: npm run typecheck
+      - run: npm run test:report
+      - run: npx playwright install --with-deps
+      - run: npx playwright test --grep-invert @a11y --project=chromium --project=firefox --project=webkit --project=mobile --project=api
+      - run: npm run summary
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-reports
+          path: |
+            playwright-report/
+            reports/
+            test-results/
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        if: hashFiles('package-lock.json') != ''
+      - run: npm install
+        if: hashFiles('package-lock.json') == ''
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium --grep @a11y
+      - run: npm run summary
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-reports
+          path: |
+            playwright-report/
+            reports/
+            test-results/

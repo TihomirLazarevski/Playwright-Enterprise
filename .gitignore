@@ -1,0 +1,31 @@
+﻿# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+playwright/.auth/
+
+# Generated reports
+playwright-report/
+test-results/
+reports/
+allure-results/
+allure-report/
+blob-report/
+all-blob-reports/
+debug-results.json
+
+# Build and cache
+dist/
+coverage/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

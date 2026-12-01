@@ -1,0 +1,43 @@
+﻿name: Docker Validation
+
+on:
+  push:
+    paths:
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - '.dockerignore'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/docker.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Build Docker image
+        run: docker build -t playwright-enterprise:ci .
+
+      - name: Validate framework inside container
+        run: docker run --rm playwright-enterprise:ci npm run quality
+
+      - name: Run browser smoke test
+        run: >
+          docker run --rm --ipc=host
+          playwright-enterprise:ci
+          npx playwright test --project=chromium --grep CAT-001
+
+      - name: Inspect Docker image
+        run: docker image inspect playwright-enterprise:ci

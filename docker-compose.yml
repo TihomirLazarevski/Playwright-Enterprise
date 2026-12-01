@@ -1,0 +1,16 @@
+﻿services:
+  tests:
+    build: .
+    init: true
+    ipc: host
+    environment:
+      CI: 'true'
+      TEST_ENV: ${TEST_ENV:-demo}
+      TEST_WORKERS: ${TEST_WORKERS:-1}
+      BASE_URL: ${BASE_URL:-https://practicesoftwaretesting.com}
+      API_URL: ${API_URL:-https://api.practicesoftwaretesting.com}
+    volumes:
+      - ./reports:/app/reports
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+      - ./allure-results:/app/allure-results

@@ -1,0 +1,17 @@
+﻿node_modules
+.git
+.idea
+.vscode
+.env
+.env.*
+!.env.example
+playwright/.auth
+playwright-report
+test-results
+reports
+allure-results
+allure-report
+blob-report
+all-blob-reports
+.eslintcache
+npm-debug.log

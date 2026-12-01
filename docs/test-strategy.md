@@ -1,0 +1,3 @@
+# Test strategy
+
+Functional smoke and regression, API contracts, responsive layout, automated WCAG checks and visual snapshots. Public demo tests are read-only or browser-session cart operations. No real payment, registration or destructive operations. One worker limits load. Separate accessibility job preserves known failures without hiding them. Review traces, screenshots and JSON before classifying failures. Repeat functional tests to assess stability. Automated accessibility is not full WCAG certification. Visual baselines require human review. New endpoint and locator assumptions must be validated against the target before release.

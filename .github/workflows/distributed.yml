@@ -1,4 +1,4 @@
-﻿name: Distributed Testing
+name: Distributed Testing
 
 on:
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
 
       - name: Upload blob report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shard }}
           path: blob-report/
@@ -70,7 +70,7 @@ jobs:
       - name: Merge Playwright reports
         run: npx playwright merge-reports --reporter=html ./all-blob-reports
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: distributed-html-report
           path: playwright-report/
